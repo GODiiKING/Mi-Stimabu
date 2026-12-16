@@ -2,16 +2,18 @@
 
 Mi Stimabu is a complete browser-based visual novel built with **Vue 3**, **Vite**, and framework-free JavaScript story logic. It follows Dennis through a single school day, with real choices that lead to six different endings.
 
-The project currently includes Episode 1. The episode-select screen is prepared for future episodes, but Episode 2 and Episode 3 are not implemented.
+The project currently includes Episode 1.
 
 ## Contents
 
 - [Features](#features)
+- [Game design overview](#game-design-overview)
 - [Requirements](#requirements)
 - [Quick start](#quick-start)
 - [Available commands](#available-commands)
 - [How to play](#how-to-play)
 - [Story structure](#story-structure)
+- [Characters and environments](#characters-and-environments)
 - [Project structure](#project-structure)
 - [Editing and extending the game](#editing-and-extending-the-game)
 - [Assets](#assets)
@@ -20,6 +22,7 @@ The project currently includes Episode 1. The episode-select screen is prepared 
 - [Saves and settings](#saves-and-settings)
 - [Production build and deployment](#production-build-and-deployment)
 - [Validation and testing](#validation-and-testing)
+- [Project documentation](#project-documentation)
 - [Known limitations](#known-limitations)
 - [Troubleshooting](#troubleshooting)
 
@@ -38,6 +41,36 @@ The project currently includes Episode 1. The episode-select screen is prepared 
 - Settings for gameplay, audio, controls, and fullscreen
 - Story graph validation and automated route simulation
 - Relative asset URLs for static hosting or opening from a built folder
+
+## Game design overview
+
+Mi Stimabu is a dating simulation and interactive slice-of-life visual novel for desktop web browsers. The player controls Dennis, a university transfer student from Curaçao who wants to earn a scholarship by becoming prom king. The prom requires a date, giving Dennis a school year to build friendships and relationships.
+
+The game uses:
+
+- A single-player story mode
+- Static character sprites and illustrated backgrounds
+- Dialogue boxes and narration
+- Character choices and route flags
+- Scene, music, ambience and sound-effect transitions
+- A pause menu, settings menu, autosave, rewind and replay
+- Six branching endings
+
+This is a dialogue-driven visual novel, not a combat or physics-based game. There is no player-controlled character movement, numerical score or collectible system. Player decisions determine social interactions, scene progression and the final ending.
+
+The high-level flow is:
+
+```text
+Launch
+  -> Title screen
+  -> Episode selection
+  -> Introduction and character introductions
+  -> School scenes
+  -> Four decision points
+  -> Branching scenes
+  -> One of six endings
+  -> Replay or return to the menu
+```
 
 ## Requirements
 
@@ -165,6 +198,37 @@ The route combinations produce:
 Scenes are reused across routes so that the story and most dialogue are not duplicated unnecessarily. Route decisions are stored as flags such as `toldOffBully` and `helpedMercedes`.
 
 See [docs/BRANCH_MAP.md](docs/BRANCH_MAP.md) for the complete branch map and implementation decisions.
+
+## Characters and environments
+
+### Main characters
+
+| Character | Role |
+|---|---|
+| Dennis | Player-controlled protagonist and transfer student |
+| Mercedes | Student with a damaged diorama and a school investigation |
+| Quianna / Anna | Confident student interested in academic subjects |
+| Zoraida | Student with a rebellious and sarcastic personality |
+| Janika Zimmerman | Student connected to the university radio station |
+| Judeska Maduro | History teacher |
+| Dangelo Pietersz | Physical education teacher |
+| Angelique | Student who bullies Quianna |
+
+The supplied visual assets contain neutral sprites for all eight characters. Expressive variants can be added by following the [Character sprites](#character-sprites) convention below.
+
+### Narrative environments
+
+| Environment | Story purpose |
+|---|---|
+| Dennis's dorm room | Introduction, morning routine and Ending 3 return scene |
+| Main campus | Character encounters, daytime travel and the Mercedes collision |
+| History classroom | Opening school day and history lesson |
+| Gymnasium | Physical education and the scene that sets route outcomes |
+| Library | Research and Mercedes's diorama investigation |
+| Science laboratory | Chemistry and science-class scenes |
+| Cafeteria | Lunch and character conversations |
+| School café | Social scenes and evening conversations |
+| Hallways | Transitions, bullying and school-day atmosphere |
 
 ## Project structure
 
@@ -529,6 +593,14 @@ npm run preview
 ```
 
 Then manually test one route in Chrome or Edge, including dialogue, choices, rewind, settings, pause, audio, and autosave/continue.
+
+## Project documentation
+
+- Game design document and senior project documentation are supplied alongside the source package
+- [Branch map](docs/BRANCH_MAP.md) - Story decisions, shared scenes and ending routes
+- [Audio design](docs/AUDIO.md) - Music, ambience, SFX, voice ducking and asset inventory
+- [Voice status](docs/VOICE_STATUS.txt) - Recording inventory and missing voice lines
+- [Implementation checklists](docs/CHECKLISTS.md) - Remaining work and manual test items
 
 ## Known limitations
 
