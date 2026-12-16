@@ -1,78 +1,588 @@
-# Mi Stimabu — Visual Novel (Vue 3 + Vite)
+# Mi Stimabu
 
-## Run it on Windows
+Mi Stimabu is a complete browser-based visual novel built with **Vue 3**, **Vite**, and framework-free JavaScript story logic. It follows Dennis through a single school day, with real choices that lead to six different endings.
 
-1. Install Node.js LTS from https://nodejs.org (once).
-2. Unzip this folder, open it in VS Code or PowerShell:
-   ```
-   cd mi-stimabu
-   npm install
-   npm run dev
-   ```
-3. Open the address it prints (normally http://localhost:5173).
+The project currently includes Episode 1. The episode-select screen is prepared for future episodes, but Episode 2 and Episode 3 are not implemented.
 
-Other commands: `npm run build` (output in `dist/`, play it by `npm run preview`), `npm run check` (validates the story graph and its audio references), `node scripts/simulate.mjs` (plays all six routes through the engine; add `--audio` to list the music, ambience and effects of each route).
+## Contents
 
-## Where things live
+- [Features](#features)
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [Available commands](#available-commands)
+- [How to play](#how-to-play)
+- [Story structure](#story-structure)
+- [Project structure](#project-structure)
+- [Editing and extending the game](#editing-and-extending-the-game)
+- [Assets](#assets)
+- [Audio](#audio)
+- [Voice recordings](#voice-recordings)
+- [Saves and settings](#saves-and-settings)
+- [Production build and deployment](#production-build-and-deployment)
+- [Validation and testing](#validation-and-testing)
+- [Known limitations](#known-limitations)
+- [Troubleshooting](#troubleshooting)
 
+## Features
+
+- Six reachable endings with shared story scenes and route flags
+- Four real decision points plus eleven one-screen reply menus
+- Character dialogue, narration, choices, backgrounds, and character sprites
+- Automatic character stage placement and sprite expression support
+- Text typewriter animation with configurable text speed
+- Auto-forward, skip, rewind, pause, and fullscreen controls
+- Mouse and keyboard controls
+- Separate music, ambience, sound-effect, and voice channels
+- Per-track audio levels, voice ducking, fade handling, and missing-file safety
+- Browser-only autosave and ending tracking with `localStorage`
+- Settings for gameplay, audio, controls, and fullscreen
+- Story graph validation and automated route simulation
+- Relative asset URLs for static hosting or opening from a built folder
+
+## Requirements
+
+- [Node.js](https://nodejs.org/) 18 or newer is recommended
+- npm, which is included with Node.js
+- A modern browser such as Chrome or Edge
+- Optional: Python 3 and ffmpeg for regenerating or importing audio
+
+No database, backend, API keys, or server-side application is required.
+
+## Quick start
+
+### Windows
+
+```powershell
+cd C:\path\to\mi-stimabu
+npm install
+npm run dev
 ```
-src/story/        Story data (edit dialogue here). helpers.js explains the node format.
-  common.js       prologue, phone/nap choices, Tula lesson, bully choice
-  mercedes.js     collision, help-Mercedes chain, Pietersz class, lunch, science, cafe
-  ending1.js      the whole Ending 1 route
-  endings.js      closing narration + the six ending markers
-src/engine/       StoryEngine.js (logic, no UI) and audio.js (music, ambience, sound effects, voice)
-src/stores/       game.js (progress + saves), settings.js (saved settings)
-src/config/       scenes.js (scene -> background, music, ambience), audio.js (sound catalogue + tuning), characters.js, assets.js, menus.js (hotspots over your menu art)
-src/components/   Title, Game, DialogueBox, ChoiceList, SpriteLayer, BackgroundLayer, Pause, Settings, Ending
-src/assets/       backgrounds/ characters/ voice/ music/ ambience/ sfx/ ui/
-scripts/audio-gen/ generator that made the ambience and sound effects (see docs/AUDIO.md)
+
+Open the local URL printed by Vite, normally <http://localhost:5173/>.
+
+To stop the development server, press `Ctrl+C`.
+
+### macOS or Linux
+
+```bash
+cd /path/to/mi-stimabu
+npm install
+npm run dev
 ```
 
-Every line has a stable id such as `help_002` (segment name + number). Do not renumber lines
-without renaming any voice files that use them. Inserting a line in the middle of a segment shifts
-later ids, so add new lines at a segment end or give them their own `seq` segment.
+Open the URL printed by Vite.
 
-## Adding your assets (no code changes needed)
+## Available commands
 
-| Asset | Put it at | Notes |
+| Command | Description |
+|---|---|
+| `npm install` | Install project dependencies |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the game into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run check` | Validate story links, nodes, route reachability, and audio metadata |
+| `node scripts/simulate.mjs` | Play all six routes through the real story engine |
+| `node scripts/simulate.mjs --audio` | Include the sequence of music, ambience, and effects for every route |
+
+For example:
+
+```bash
+npm run check
+npm run build
+npm run preview
+```
+
+To import voice recordings:
+
+```bash
+node scripts/import-voice.mjs "C:\path\to\voice recordings"
+```
+
+To dump or inspect the project voice line list:
+
+```bash
+node scripts/dump-voice-lines.mjs
+```
+
+## How to play
+
+### Starting
+
+1. Open the title screen.
+2. Select **Start Game**.
+3. Select Episode 1 from the episode screen.
+
+Your browser may require a click or key press before audio can start. If it blocks sound, the game temporarily displays:
+
+> Click anywhere to enable sound
+
+### Controls
+
+| Action | Mouse | Keyboard |
 |---|---|---|
-| Menu artwork | `src/assets/ui/title.png`, `select.png`, `pause.png` | Already installed. Real buttons sit over the buttons painted in the art; positions are in `src/config/menus.js` (set `DEBUG_HOTSPOTS = true` to outline them). |
-| Sprites | `src/assets/characters/<id>/<expression>.png` | Already installed as `neutral.png` for all 8 characters. Add more expressions (`happy.png`...) and use `{ expr: 'happy' }` on a line. Transparent PNG, trimmed to the outline. |
-| Voice | `src/assets/voice/<line id>.mp3` | 146 of 147 spoken lines are already installed. To add more recordings, run `node scripts/import-voice.mjs "C:\\path\\to\\voice"` (see below). Narration never plays voice. |
-| Music | `src/assets/music/<track>.mp3` | Already installed (7 tracks, converted to MP3 for browser compatibility). Assigned per scene in `src/config/scenes.js`; the episode screen music is `MENU_MUSIC` in `menus.js`. |
-| Ambience | `src/assets/ambience/<id>.mp3` | 12 loops installed, one per location. Assigned per scene in `src/config/scenes.js`. |
-| Sound effects | `src/assets/sfx/<folder>/<id>.mp3` | 22 installed. Triggered by `{ sfx: '<id>' }` on a story line. One optional file is still missing: `students_snicker` (see docs/AUDIO.md, section F). |
+| Advance dialogue | Click the dialogue area or **Forward** | `Space`, `Enter`, or `Right Arrow` |
+| Choose an option | Click an option | `1`–`4` |
+| Rewind | **Rewind** | `Backspace` or `Left Arrow` |
+| Toggle auto-forward | **Auto** | `A` |
+| Toggle skip | **Skip** | `S` |
+| Pause | **Pause** | `Esc` |
+| Fullscreen | Video settings checkbox | `F` |
+| Complete typing immediately | Click while text is typing | Enter or click |
 
-`npm run check` prints the number of voiced lines (154). Voice ids are the `voice` field of each dialogue node.
+The Pause menu provides Resume, Settings, and Exit to menu actions.
 
-## Editing the story
+The Skip button is disabled unless **Skip cutscene** is enabled in Settings > Gameplay.
 
-Use the builders in `src/story/helpers.js`: `N('narration')`, `M('Mercedes line')`, `Q(...)`, `D(...)`, etc. Add `{ scene: 'gym' }`, `{ shake: true }`, `{ expr: 'angry' }`, `{ sfx: 'school_bell' }`, `{ ambience: 'library_ambience' }` as a second argument. Choices use `choice(...)`, one-button replies use `prompt(...)`, and route logic uses `branch(...)` with flags set by choices.
+## Story structure
 
-## Controls
+The story begins at `intro_001` and has 315 nodes:
 
-Title: Enter starts · Episode screen: 1 or click Episode 1, Esc back · In game: Space / Enter / → or click: advance · 1–4: choose · Backspace / ←: rewind a line · A: auto · S: skip · F: fullscreen · Esc: pause
+- 154 character dialogue nodes
+- 136 narration nodes
+- 4 choice nodes
+- 11 prompt nodes
+- 4 branch nodes
+- 6 ending nodes
 
-## Stage layout (src/styles/main.css, src/config/characters.js)
+There are four actual choices:
 
-Sprites are drawn 76% of the stage height with their lower part hidden behind the black dialogue bar, so characters appear to stand on the scene floor. Adjust `.sprite { bottom; height }` in main.css to raise/lower them, and `GROUP_SPACING` in characters.js to move characters closer together or further apart. When more than five characters have spoken in one scene, the one who spoke longest ago leaves the stage.
+1. Get up immediately or go on the phone
+2. Get up or take a nap
+3. Tell the bully off or stay out of it
+4. Help Mercedes or keep going
 
-## Sound
+The route combinations produce:
 
-Four categories with their own volume and mute: music, ambience, sound effects, voices. Ambience follows the scene and never restarts while you stay there; effects play once when you move forward onto a line (not on rewind, skip or loading a save); music and ambience dip slightly while a character speaks (Settings > Sound). Full mapping, asset list and test results: `docs/AUDIO.md`.
+| Ending | Title | Choices |
+|---|---|---|
+| 1 | Bad Ending | Get up |
+| 2 | Education Ending | Phone → get up → stay out → keep going |
+| 3 | Best Friends Ending | Phone → get up → tell the bully off → help Mercedes |
+| 4 | Loser Ending | Phone → nap |
+| 5 | Mercedes Ending | Phone → get up → stay out → help Mercedes |
+| 6 | Quianna Ending | Phone → get up → tell the bully off → keep going |
+
+Scenes are reused across routes so that the story and most dialogue are not duplicated unnecessarily. Route decisions are stored as flags such as `toldOffBully` and `helpedMercedes`.
+
+See [docs/BRANCH_MAP.md](docs/BRANCH_MAP.md) for the complete branch map and implementation decisions.
+
+## Project structure
+
+```text
+mi-stimabu/
+├── index.html
+├── package.json
+├── vite.config.js
+├── docs/
+│   ├── AUDIO.md
+│   ├── BRANCH_MAP.md
+│   ├── CHECKLISTS.md
+│   └── VOICE_STATUS.txt
+├── scripts/
+│   ├── validate-story.mjs
+│   ├── simulate.mjs
+│   ├── dump-voice-lines.mjs
+│   ├── import-voice.mjs
+│   └── audio-gen/
+├── src/
+│   ├── App.vue
+│   ├── main.js
+│   ├── assets/
+│   ├── components/
+│   ├── config/
+│   ├── engine/
+│   ├── stores/
+│   ├── story/
+│   ├── styles/
+│   └── utils/
+└── dist/                  # Created by npm run build
+```
+
+### Main source areas
+
+| Area | Responsibility |
+|---|---|
+| `src/story/` | Story nodes, dialogue, choices, branches, and ending data |
+| `src/engine/StoryEngine.js` | Framework-independent story progression and route state |
+| `src/engine/audio.js` | Music, ambience, SFX, voice, volume, fade, and ducking behavior |
+| `src/stores/game.js` | Current screen, save state, rewind history, and ending tracking |
+| `src/stores/settings.js` | Reactive settings and browser persistence |
+| `src/config/scenes.js` | Scene backgrounds and default music/ambience |
+| `src/config/characters.js` | Character names, colors, stage slots, and sprite behavior |
+| `src/config/audio.js` | Audio catalogue and tuning metadata |
+| `src/config/assets.js` | Automatic asset discovery for Vite |
+| `src/config/menus.js` | Menu artwork and click hotspots |
+| `src/components/` | Vue UI and gameplay components |
+| `src/styles/main.css` | Visual layout and stage styling |
+
+## Editing and extending the game
+
+### Story node format
+
+The story is a flat object of linked nodes. `src/story/helpers.js` provides builders for narration, dialogue, choices, prompts, branches, and endings.
+
+```js
+import { M, N, choice, seq } from './helpers.js';
+
+export const example = seq('example', [
+  N('A narration line.', { scene: 'library' }),
+  M('Mercedes has something to say.', { expr: 'happy', shake: false }),
+], 'choice_example');
+
+export const { choice_example } = choice('choice_example', [
+  { label: 'Ask Mercedes', next: 'example_003', set: { askedMercedes: true } },
+  { label: 'Stay quiet', next: 'example_003' },
+]);
+```
+
+Available node types:
+
+```text
+narration  Plain on-screen narration
+say        Character dialogue
+choice     A real branch with two or more options
+prompt     A reply menu whose options continue to the same node
+branch     A hidden route split based on a route flag
+ending     An ending screen
+```
+
+Common properties include:
+
+| Property | Purpose |
+|---|---|
+| `scene` | Switch to a named scene |
+| `music` | Override or stop the current music |
+| `ambience` | Override or stop the current ambience |
+| `sfx` | Play one or more sound effects |
+| `sfxStop` | Fade out one or more active effects |
+| `expr` | Set the speaking character's expression |
+| `shake` | Enable a screen shake on the node |
+| `stage` | Explicitly set characters on stage |
+| `exit` | Remove named characters from stage |
+| `set` | Set one or more route flags |
+| `noStage` | Display a voice line without its character sprite |
+
+### Stable node IDs
+
+Sequences create IDs using a segment name and a padded number:
+
+```text
+intro_001
+intro_002
+help_012
+```
+
+Character dialogue automatically uses the node ID as its voice ID. Keep IDs stable when renaming or inserting content. A node ID is the filename of its MP3 recording, so renaming a node may require renaming or reimporting the associated recording.
+
+To reuse an existing spoken recording for the same text and speaker, use an explicit `voice` value:
+
+```js
+M('The same text.', { voice: 'tula_003' })
+```
+
+### Adding a scene
+
+Add the background and optional audio first, then register the scene in `src/config/scenes.js`:
+
+```js
+export const SCENES = {
+  // existing scenes...
+  rooftop: {
+    bg: 'rooftop',
+    music: 'holding_your_hand',
+    ambience: 'campus_night_ambience',
+  },
+};
+```
+
+Place a matching file in `src/assets/backgrounds/` and use:
+
+```js
+N('The story has reached the rooftop.', { scene: 'rooftop' })
+```
+
+## Assets
+
+Vite discovers assets by file name. Adding a correctly named file to the matching folder requires no registry entry for backgrounds, music, ambience, SFX, voice, UI, or sprites.
+
+| Asset | Location | Naming convention |
+|---|---|---|
+| Background | `src/assets/backgrounds/` | `<scene>.png` |
+| Music | `src/assets/music/` | `<track-id>.mp3` |
+| Ambience | `src/assets/ambience/` | `<ambience-id>.mp3` |
+| Sound effects | `src/assets/sfx/<group>/` | `<effect-id>.mp3` |
+| Character voice | `src/assets/voice/` | `<node-id>.mp3` |
+| Sprite | `src/assets/characters/<id>/` | `<expression>.png` |
+| Menu art | `src/assets/ui/` | `title.png`, `select.png`, `pause.png` |
+
+Supported asset formats include MP3, OGG, WAV, and M4A for audio; PNG and WebP for sprites; and PNG, JPG, JPEG, and WebP for backgrounds and UI.
+
+MP3 is the safest default for the supplied project and browser audio checks.
+
+### Character sprites
+
+Characters use folders named by character ID:
+
+```text
+src/assets/characters/
+├── dennis/
+├── mercedes/
+├── quianna/
+├── zoraida/
+├── janika/
+├── angelique/
+├── judeska/
+└── dangelo/
+```
+
+The current neutral sprites are:
+
+| Dennis | Mercedes | Quianna | Zoraida |
+|---|---|---|---|
+| ![Dennis](src/assets/characters/dennis/neutral.png) | ![Mercedes](src/assets/characters/mercedes/neutral.png) | ![Quianna](src/assets/characters/quianna/neutral.png) | ![Zoraida](src/assets/characters/zoraida/neutral.png) |
+
+| Janika | Angelique | Judeska | Dangelo |
+|---|---|---|---|
+| ![Janika](src/assets/characters/janika/neutral.png) | ![Angelique](src/assets/characters/angelique/neutral.png) | ![Judeska](src/assets/characters/judeska/neutral.png) | ![Dangelo](src/assets/characters/dangelo/neutral.png) |
+
+Each folder currently contains `neutral.png`. Add expressions as files such as `happy.png`, `angry.png`, or `sad.png`, then use:
+
+```js
+M('I am glad to see you.', { expr: 'happy' })
+```
+
+The engine falls back to `neutral.png`. If no sprite exists, it uses the project placeholder behavior.
+
+Character positions and stage spacing are configured in `src/config/characters.js` and `src/styles/main.css`.
+
+### Menu hotspots
+
+Menu artwork and clickable areas are separate:
+
+- `src/assets/ui/title.png`
+- `src/assets/ui/select.png`
+- `src/assets/ui/pause.png`
+- `src/config/menus.js`
+
+Set `DEBUG_HOTSPOTS` in `src/config/menus.js` to draw hotspot outlines while adjusting menu artwork.
+
+## Audio
+
+The audio manager provides four independent categories:
+
+- Music
+- Environmental ambience
+- Sound effects
+- Character voices
+
+Each category has its own volume and mute setting. Overall volume and **Mute all** apply to every category.
+
+Additional behavior:
+
+- Scene music and ambience start or change without restarting tracks that remain the same
+- Ambience loops crossfade rather than leaving a gap
+- Sound effects play once only when advancing forward
+- Rewind, loading a save, and skipping do not replay effects
+- Character voice playback lowers music and ambience when voice ducking is enabled
+- Pause pauses and resumes all live audio
+- Missing or unreadable files remain silent and are reported by the Audio check
+
+All ambience and story-effect IDs must be present in `src/config/audio.js` or `npm run check` will report an unknown ID.
+
+Audio mappings, inventory, missing assets, and implementation details are documented in [docs/AUDIO.md](docs/AUDIO.md).
+
+### Adding a sound effect
+
+1. Place the file at `src/assets/sfx/<group>/<id>.mp3`.
+2. Add the ID to `SFX_INFO` in `src/config/audio.js`.
+3. Trigger it from a story node:
+
+```js
+N('The bell rings.', { sfx: 'school_bell' })
+```
+
+Delayed or multiple effects can use:
+
+```js
+N('Two effects happen.', {
+  sfx: [
+    'debris_pickup',
+    { id: 'diorama_pieces', delay: 900, volume: 0.8 },
+  ],
+})
+```
 
 ## Voice recordings
 
-Each spoken line has a stable id (for example `intro_009`). The game plays `src/assets/voice/<id>.mp3` when that line appears, stops it when you advance, waits for it in Auto mode, and preloads the next line's file. Missing files are simply silent.
+Character dialogue nodes use stable MP3 filenames:
 
-Your recordings are named after the line text inside one folder per speaker. `scripts/import-voice.mjs` matches them to line ids (same speaker + same words, ignoring punctuation), converts them to real MP3 if ffmpeg is installed, and writes `docs/VOICE_STATUS.txt` listing what is still missing. Re-run it any time you add recordings. If a recording's spoken words differ from the on-screen text, add it to `OVERRIDES` at the top of the script. Two are already listed there.
+```text
+src/assets/voice/intro_009.mp3
+src/assets/voice/help_002.mp3
+```
 
-The Tula history lesson appears in Ending 1 and in the other routes, so both use the same recordings (`tula_001` to `tula_010`).
+The game:
 
-## If you hear nothing
+- Starts the voice for the current character dialogue node
+- Stops the voice when the player advances
+- Waits for voice playback in Auto mode
+- Preloads the next line's voice file
+- Treats missing files as silent
 
-1. Open the game in **Chrome or Edge**, click Start Game, then Episode 1. Browsers only allow sound after a click or key press; if one blocks it, the game shows "Click anywhere to enable sound" and starts it on your next click.
-2. Open **Settings > Sound > Audio check**. It shows how many voice files, music tracks, ambience loops and sound effects the game found, which referenced files are not installed, and whether your browser supports MP3. **Test music / ambience / effects / voice** play a sample and report any error.
-3. If it says 0 voice files, make sure the files are directly inside `src/assets/voice/` (named like `intro_009.mp3`, not inside a sub-folder), then stop the server (Ctrl+C) and run `npm run dev` again.
-4. Check that the browser tab is not muted (right-click the tab), the Windows volume mixer is up, and "Mute all" (and the mute for the category you miss) is off.
+The project currently contains 146 directly installed voice MP3s. Some dialogue therefore remains silent until its recording is supplied.
+
+To import a folder of named recordings:
+
+```bash
+node scripts/import-voice.mjs "C:\recordings"
+```
+
+The importer matches recordings to dialogue by speaker and text. It ignores punctuation when matching. Run it again whenever new recordings are added.
+
+If a recording differs from the displayed text, add a matching override in `scripts/import-voice.mjs`.
+
+Voice status is maintained in [docs/VOICE_STATUS.txt](docs/VOICE_STATUS.txt).
+
+## Saves and settings
+
+Browser storage keys:
+
+```text
+save.v1       Current story node and route state
+endings.v1    List of endings the player has seen
+```
+
+Settings are saved separately in browser `localStorage`.
+
+- Autosave advances at every entered story node
+- Rewind history exists for the current play session and is not written to disk
+- Continue restores the saved story node
+- Ending the story removes the active autosave
+- Seen endings remain stored for the ending tracker
+- Clearing browser site data resets the save, ending list, and settings
+
+Saved state is route-specific but contains no server or account data.
+
+## Production build and deployment
+
+Build the game:
+
+```bash
+npm run build
+```
+
+The deployable files are written to `dist/`.
+
+Preview the build locally:
+
+```bash
+npm run preview
+```
+
+The Vite configuration uses a relative base path:
+
+```js
+base: './'
+```
+
+This allows the build to be uploaded to a subfolder on a static host. It can also be served as ordinary static files.
+
+Deploy the contents of `dist/` to any static hosting service or web server. Do not deploy the repository root as though it were the built application.
+
+## Validation and testing
+
+Run the story validator:
+
+```bash
+npm run check
+```
+
+It checks:
+
+- Missing story nodes and dangling links
+- Dead-end nodes
+- Unreachable nodes
+- Route reachability for all six endings
+- Unknown or malformed SFX entries
+- Unknown ambience entries
+- Voice IDs and shared voice consistency
+
+Simulate every supported route:
+
+```bash
+node scripts/simulate.mjs
+```
+
+Add `--audio` to see each route's music, ambience, and effect sequence:
+
+```bash
+node scripts/simulate.mjs --audio
+```
+
+Before shipping a change:
+
+```bash
+npm run check
+node scripts/simulate.mjs
+npm run build
+npm run preview
+```
+
+Then manually test one route in Chrome or Edge, including dialogue, choices, rewind, settings, pause, audio, and autosave/continue.
+
+## Known limitations
+
+- Only Episode 1 is implemented
+- English is the only available language
+- The one optional `students_snicker` effect is currently missing
+- One character voice recording is still missing: `e1_class1_013`
+- Character folders contain neutral sprites only
+- Missing voice, music, ambience, and SFX files are silent rather than blocking gameplay
+- Fullscreen is controlled by the browser and is not remembered
+- Firefox may require MP3 support configuration; Chrome or Edge is the safest test target
+- Mobile and Safari behavior should receive additional manual testing
+
+See [docs/CHECKLISTS.md](docs/CHECKLISTS.md) for remaining implementation and manual test items.
+
+## Troubleshooting
+
+### No audio plays
+
+1. Use Chrome or Edge.
+2. Click or press a key after loading the game.
+3. Open Settings > Sound.
+4. Verify **Mute all** and the category-specific mute are off.
+5. Raise Overall volume and the relevant category volume.
+6. Use an Audio check test button.
+
+Browsers block audio until a user interaction occurs. The game shows a banner and retries playback after the next pointer or keyboard event.
+
+### A specific voice recording is missing
+
+Check that the file is named after the node ID and is directly inside `src/assets/voice/`:
+
+```text
+src/assets/voice/intro_009.mp3
+```
+
+After adding files, restart `npm run dev` so Vite discovers the new assets.
+
+### `npm run check` reports an unknown sound
+
+Add the ambience or effect ID to `src/config/audio.js`, or correct the typo in the story node.
+
+### The dev server does not see a newly added asset
+
+Stop the server with `Ctrl+C`, then run:
+
+```bash
+npm run dev
+```
+
+### The production build does not load assets
+
+Serve the built `dist/` directory through HTTP or a static host. Some browser restrictions make direct `file://` loading unreliable. The relative Vite base should place assets correctly below the deployed subfolder.
+
+### Local save or settings look wrong
+
+Open browser developer tools and remove the Mi Stimabu site storage for this origin, or use your browser's site-data reset. This clears `save.v1`, `endings.v1`, and saved settings.
