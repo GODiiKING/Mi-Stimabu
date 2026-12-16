@@ -1,0 +1,152 @@
+Imported: 146
+
+Imported files:
+e1_class1_046  <-  Angelique/Ha, kettle black. .mp3
+help2_016  <-  Dangelo_Pietersz/Did you know we#U2019ve won two straight Caribbean Baseball Cups.mp3
+help2_013  <-  Dangelo_Pietersz/Ey! New kid. Uh....mp3
+pietersz_002  <-  Dangelo_Pietersz/Greetings class....mp3
+pietersz_005  <-  Dangelo_Pietersz/If everyone can open thier books, please, y#U2019all kids, remember the last session we were on.mp3
+help2_015  <-  Dangelo_Pietersz/Right... They didn#U2019t give me your name. Why do I always get last week#U2019s sheets.....mp3
+pietersz_007  <-  Dangelo_Pietersz/Smart Quianna, okay, who wants to start reading the subject that gonna be on the test.mp3
+help3_002  <-  Dangelo_Pietersz/Whatever you do, new kid, don#U2019t get into teaching. It seems good; summers off... Steady pay... Get to hang out at school all day. No one notices, no one cares....mp3
+lib1_002  <-  Dennis/Evidence.mp3
+lunch2_002  <-  Dennis/How old is she.mp3
+bully_tell_002  <-  Dennis/I thought it was interesting..mp3
+bully_tell_004  <-  Dennis/I thought what she said was interesting. I didn#U2019t think it was boring. I never knew it happened in the afternoon. The, um... Uh... The....mp3
+bully_tell2_011  <-  Dennis/I#U2019ll make sure to call you Anna..mp3
+lib2_003  <-  Dennis/Is this something.mp3
+lib3_003  <-  Dennis/So, what are we gonna do with this movie twist.mp3
+help_003  <-  Dennis/Um, let me help you..mp3
+bully_tell_006  <-  Dennis/Yeah, that..mp3
+e1_class1_045  <-  Janika/Angelique mostly reads romance novels..mp3
+e1_class1_047  <-  Janika/I had ONE of those books with the husky guy on the cover laying around#U2026 .mp3
+e1_class2_009  <-  Janika/I need to find a new scoop to write about. Something or someone interesting#U2026.mp3
+e1_class2_003  <-  Janika/I think she#U2019s sleeping with the gym teacher..mp3
+e1_class1_029  <-  Janika/I will note that you refused to answer. .mp3
+e1_class1_024  <-  Janika/My name is Janika. Madame Maduro, I#U2019ve heard rumors that- -.mp3
+e1_class1_050  <-  Janika/So, you#U2019re the new kid, right.mp3
+e1_class1_027  <-  Janika/The rumors, though, suggest that you and - -.mp3
+e1_class2_016  <-  Judeska_Maduro/AHEM! As I was saying#U2026.mp3
+e1_class2_021  <-  Judeska_Maduro/Ah, Great. There you are..mp3
+e1_class1_001  <-  Judeska_Maduro/Choose your seat. I might suggest....mp3
+tula_001  <-  Judeska_Maduro/Does anyone know the history of Tula .mp3
+science_002  <-  Judeska_Maduro/Everyone! Everyone, can you... Please open your books to page 100!.mp3
+e1_class1_007  <-  Judeska_Maduro/Good morning, student! I am Miss Maduro, your history teacher for what may very well be the rest of your lives....mp3
+e1_wake_010  <-  Judeska_Maduro/Good morning, students! If today is your first class with me, I'm Miss Maduro, and I will be your history teacher for this semester! .mp3
+whispers_003  <-  Judeska_Maduro/Goodbye! Please do worksheet 69 from the workbook. Thank you very much.mp3
+e1_class1_003  <-  Judeska_Maduro/Here. This is the one..mp3
+e1_class2_023  <-  Judeska_Maduro/I can not help but notice that a young man such as yourself, seems to be avoiding the attention of misses..mp3
+e1_class1_016  <-  Judeska_Maduro/Is that all .mp3
+e1_class1_019  <-  Judeska_Maduro/Just sit, my young revolutionary..mp3
+e1_class2_025  <-  Judeska_Maduro/Life can be quite sad if you stay in your own little bubble, but that#U2019s life! Some people prefer to be part of the crowd#U2026.mp3
+e1_class1_031  <-  Judeska_Maduro/Now, last week we were talking about the slave revolt..mp3
+tula_006  <-  Judeska_Maduro/On August 17, 1795, Tula refused to go to work, and along with about forty to fifty fellow slaves, he went to his owner, Caspar Lodewijk Van Uytrecht to plead for their freedom..mp3
+e1_class1_010  <-  Judeska_Maduro/Remember what we#U2019ve been practicing! Introduce yourselves.mp3
+e1_class1_028  <-  Judeska_Maduro/SIT. DOWN. We have history to learn..mp3
+e1_class1_026  <-  Judeska_Maduro/Sit DOWN, Janika..mp3
+e1_class1_022  <-  Judeska_Maduro/Sit. Down. Mercedes. .mp3
+e1_class2_015  <-  Judeska_Maduro/That is quite enough, all of you! Please focus on the lesson at hand..mp3
+tula_008  <-  Judeska_Maduro/The group moved across the island past various plantations, such as Lag#U00fan, Santa Cruz, Porto Marie, San Nicolas, Santa Martha and San Juan, with more and more slaves joining them..mp3
+science_007  <-  Judeska_Maduro/We#U2019ll be going over some basic chemical reactions. Everyone is going to need to put on goggles and know how to use the eyewash station. The eye station is over here....mp3
+tula_005  <-  Judeska_Maduro/Yes, However--.mp3
+e1_wake_011  <-  Judeska_Maduro/You must be the new transfer student, Dennis, correct.mp3
+e1_class2_024  <-  Judeska_Maduro/Young people should get to know one another. You may be surprised how hard it is to make friends when you are older..mp3
+lunch_004  <-  Mercedes/A lot of the teachers leave their rooms open during the break. So, if you don#U2019t wanna be outside, it isn#U2019t hard. The lab, History class, or the gym.....mp3
+lunch2_005  <-  Mercedes/And she keeps telling me I have to work on my history knowledge. Every time I try, she says I#U2019m getting worse! I don't know what she wants!.mp3
+lib3_008  <-  Mercedes/And you#U2019re going to help me!.mp3
+e1_class1_044  <-  Mercedes/Angelique reads. Comic books, probably..mp3
+cafe2_005  <-  Mercedes/Anna gets bullied a lot. She#U2019s a soft little flower that#U2019s wilting..mp3
+e1_class2_007  <-  Mercedes/At least I#U2019m queen of something, instead of what Are you Steve McQueen.mp3
+lib2_007  <-  Mercedes/Based on the writing this is whistleblower evidence....mp3
+lib3_005  <-  Mercedes/But, I am going to find the meaning of this. Proof I can show my dad and be like....mp3
+lib3_009  <-  Mercedes/Er, please.mp3
+lib1_001  <-  Mercedes/Evidence!.mp3
+help_002  <-  Mercedes/I don#U2019t even know how it crumpled like this... I thought it was sturdier than this..mp3
+lib3_004  <-  Mercedes/I don#U2019t know yet....mp3
+lunch3_003  <-  Mercedes/I don#U2019t want to talk about that anymore! Tell me about you....mp3
+lunch2_003  <-  Mercedes/I dunno. Old..mp3
+cafe_004  <-  Mercedes/I mostly only come here with other students... I can#U2019t handle being in a restaurant alone. It makes me feel like everyone is watching me..mp3
+help2_002  <-  Mercedes/I put a LOT of work into this..mp3
+lib1_006  <-  Mercedes/I think these are prom dates... See.mp3
+lib1_004  <-  Mercedes/I#U2019m looking for evidence of THIS!.mp3
+help2_004  <-  Mercedes/I#U2019m supposed to give a presentation on this school! The whole thing even spun; I spent a lot of time on this, like, a lot. Hours! I don#U2019t even know. I mostly worked on it while watching TV..mp3
+e1_wake_005  <-  Mercedes/I#U2019ve missed a lot of classes lately#U2026 because I've been sick. Could you help me, please I don#U2019t want to be late!.mp3
+lib2_001  <-  Mercedes/If you find anything, you have to tell me! I gotta know..mp3
+e1_class2_011  <-  Mercedes/If you find one, ask if he knows anything about model building and glue. I keep gluing my fingers together, and it#U2019s really annoying--.mp3
+cafe2_001  <-  Mercedes/It is....mp3
+lib3_001  <-  Mercedes/MAYBE! Behind the scenes, they're experimenting... academic and romantic pairings..mp3
+lunch2_001  <-  Mercedes/Miss Maduro is legitimately the worst. She flirts with some of the boys. Which is just disrespectful for a woman her age..mp3
+lunch2_006  <-  Mercedes/My dad says... Oh, my dad is the chairman, by the way. He says that I should make friends with her. Which is not something I#U2019m going to do..mp3
+e1_class1_020  <-  Mercedes/My name is Mercedes#U2026 Miss Maduro, I#U2019ve been home sick, working on my diorama for the school project..mp3
+lib3_011  <-  Mercedes/Now I need to gather all this information....mp3
+help_004  <-  Mercedes/Oh! Thanks..mp3
+collision_005  <-  Mercedes/Oh... Oh no....mp3
+lunch_005  <-  Mercedes/Really nobody hangs out at the History class though, cause she#U2019s a bit too much..mp3
+lunch2_004  <-  Mercedes/She doesn#U2019t teach History. She just... Rants..mp3
+lunch2_007  <-  Mercedes/She#U2019s not friendly to me, why should I be friendly to her!.mp3
+e1_class2_005  <-  Mercedes/She#U2019s#U2026 Nice#U2026 But often in her own little world..mp3
+lunch_003  <-  Mercedes/So, this is the lunch area, where people... eat food....mp3
+lib2_006  <-  Mercedes/That proves it!.mp3
+lib3_002  <-  Mercedes/The university secretly studies which students are both academically strong and romantically compatible, and they use the prom to observe those relationships without telling anyone..mp3
+cafe2_007  <-  Mercedes/Then stop wilting!.mp3
+help2_006  <-  Mercedes/This is horrible..mp3
+cafe_002  <-  Mercedes/This is where we go because they don't kick us out..mp3
+help2_001  <-  Mercedes/Um... A school. A tiny one. A tiny fake one, I mean, kind of....mp3
+cafe2_003  <-  Mercedes/Well, I think it#U2019s nice. I guess some of the students aren't always as nice as the school itself..mp3
+help2_008  <-  Mercedes/Well, mostly horrible....mp3
+lunch3_002  <-  Mercedes/Whatever. I don#U2019t want to think about him anymore..mp3
+e1_class1_023  <-  Mercedes/Y-yes. Madame Maduro. Right..mp3
+cafe_012  <-  Mercedes/Yeah! What do you think We WILL judge you..mp3
+lunch3_001  <-  Mercedes/Yeah, Braithley Richardson. There's a board of governors in the background, but he holds the position..mp3
+e1_class1_048  <-  Mercedes/You WHAT You brought a book like that to school.mp3
+cafe_006  <-  Mercedes/You really come here alone.mp3
+cafe_008  <-  Mercedes/You#U2019re like so weird, Anna..mp3
+cafe2_002  <-  Quianna/...No. It isn#U2019t....mp3
+bully_tell_005  <-  Quianna/...Slave revolt..mp3
+cafe_009  <-  Quianna/...Sometimes..mp3
+bully_tell2_013  <-  Quianna/GREAT! TALK TO YOU LATER, BYE!.mp3
+e1_class1_011  <-  Quianna/Hi, my name is Quianna! Whoever fears suffering is already suffering from what he fears..mp3
+cafe2_006  <-  Quianna/I am not!.mp3
+bully_tell2_003  <-  Quianna/I don#U2019t let her.... She just does it....mp3
+cafe_003  <-  Quianna/I#U2019m here basically all the time, I#U2019m not at home..mp3
+tula_004  <-  Quianna/It was in 1795! October 3th! I think on an afternoon... A famous slave who represented and liberated himself, and led the Cura#U00e7ao Slave Revolt of 1795..mp3
+cafe_005  <-  Quianna/It#U2019s one of the only times I'm sure that people aren't watching me..mp3
+e1_class1_043  <-  Quianna/Just because I read and you don#U2019t#U2026 Angelique!.mp3
+whispers_005  <-  Quianna/Just leave me alone....mp3
+bully_tell2_001  <-  Quianna/Just some... Girl... her name is Angelique..mp3
+bully_tell2_010  <-  Quianna/My name#U2019s Quianna... But everyone calls me Anna... Well, everyone I like..mp3
+e1_class2_012  <-  Quianna/Nail polish remover will dissolve that. See, the chemical acetone acts as an organic solvent..mp3
+bully_tell2_005  <-  Quianna/No... But sometimes she can be not very smart....mp3
+tula_002  <-  Quianna/OH! oh, oooh!.mp3
+science_004  <-  Quianna/Oh! OH OH! We#U2019re working on the basic chemical reactions lab. It#U2019s actually on page 105..mp3
+cafe_011  <-  Quianna/So, uh, what do you think of Blue Wave University.mp3
+science_011  <-  Quianna/So, we#U2019ll need... Here, put on these goggles..mp3
+cafe_007  <-  Quianna/Sometimes..mp3
+bully_tell_008  <-  Quianna/Thanks....mp3
+science_009  <-  Quianna/Uh... Okay! So, we#U2019re supposed to be doing this....mp3
+e1_class2_002  <-  Quianna/Welcome to Maduro#U2019s class. She#U2019s great..mp3
+e1_class1_049  <-  Quianna/Which one.mp3
+pietersz_006  <-  Quianna/Wouldn#U2019t a good starting place be where the subject matter is for the standardized tests.mp3
+intro_010  <-  Radio/A new school week is starting, and we have a few transfer students joining today..mp3
+intro_009  <-  Radio/Good morning, Blue Wave University! It#U2019s 737 on this chill Monday morning..mp3
+intro_012  <-  Radio/Let#U2019s show them a traditional Blue Wave welcome!.mp3
+intro_015  <-  Radio/Now, cool kids, I#U2019ve gotta stop giving you all the scoop on the daily jive so I can make sure I can make it to class..mp3
+intro_013  <-  Radio/This is Janika Zimmerman, coming to you from Blue Wave University#U2019s own radio station. .mp3
+e1_wake_004  <-  Unknown/Hi, you must be new; you wouldn't know where class A5 is... Would you Well, I#U2019m Mercedes! Nice to meet you.mp3
+bully_tell_001  <-  Unknown/Honestly, Quianna, ho--.mp3
+whispers_004  <-  Unknown/Honestly, Quianna, how do you manage to not fall over with that giant fat brain of yours.mp3
+tula_010  <-  Unknown/Quianna, always trying to show off...mp3
+bully_tell_003  <-  Unknown/What.mp3
+bully_tell_007  <-  Unknown/Whatever. You and Quianna can chat about stupid and pointless facts and factoids all you want..mp3
+pietersz_008  <-  Zoraida/Anna, nobody cares..mp3
+e1_class2_013  <-  Zoraida/Anna. No. One. Asked. You..mp3
+e1_class2_004  <-  Zoraida/Ha. He wishes..mp3
+e1_class2_010  <-  Zoraida/Looking for a new victim .mp3
+e1_class1_015  <-  Zoraida/My name is Zoraida#U2026.mp3
+e1_class1_017  <-  Zoraida/O Liberty, what crimes are committed in your name#U2026.mp3
+e1_class2_006  <-  Zoraida/Says the queen of the airheads. .mp3
+e1_class2_001  <-  Zoraida/That much is pretty obvious..mp3
+e1_class2_008  <-  Zoraida/Yeah, if he was a badass instead of a bitch boy..mp3
+
+Still missing (1):
+e1_class1_013  Quianna: No one likes a show-off, Quianna. And Jean de La Fontaine is a hack.
