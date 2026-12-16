@@ -1,8 +1,14 @@
 # Mi Stimabu
 
+![Mi Stimabu characters](src/assets/ui/mistimabu-group.png)
+
 Mi Stimabu is a complete browser-based visual novel built with **Vue 3**, **Vite**, and framework-free JavaScript story logic. It follows Dennis through a single school day, with real choices that lead to six different endings.
 
 The project currently includes Episode 1.
+
+Before developing the playable Vue prototype, I designed Mi Stimabu in Canva as an illustrated prototype of approximately 400 slides. The slide prototype helped plan character presentation, dialogue flow, scenes, menus and branching story sequences before the browser implementation.
+
+![Canva prototype slide overview](docs/images/canva-prototype-slides.png)
 
 ## Contents
 
